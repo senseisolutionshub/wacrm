@@ -23,6 +23,7 @@ import {
   MediaVideoBubble,
 } from "./message-media";
 import { InteractivePreview } from "@/components/interactive/interactive-preview";
+import { OrderCard } from "@/components/orders/order-card";
 import { useTranslations } from "next-intl";
 
 interface MessageBubbleProps {
@@ -98,6 +99,9 @@ function MessageContent({
 
   switch (message.content_type) {
     case "text":
+      if (message.order_payload) {
+        return <OrderCard order={message.order_payload} compact isAgent={isAgent} />;
+      }
       return (
         <p className="whitespace-pre-wrap break-words text-sm">
           {message.content_text}
